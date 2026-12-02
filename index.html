@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài 31 - Tích các số chia hết cho 7</title>
+<style>
+  :root { color-scheme: light dark; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body { font-family: Arial, sans-serif; max-width: 480px; margin: 24px auto; padding: 0 16px; }
+  input, button { padding: 8px; margin: 4px 0; font-size: 16px; }
+  input { width: 100%; box-sizing: border-box; }
+  #result { margin-top: 16px; font-weight: bold; word-break: break-all; }
+</style>
+</head>
+<body>
+  <h2>Tích các số chia hết cho 7</h2>
+  <form onsubmit="handleSubmit(event)">
+    <input type="number" id="first" placeholder="Nhập số đầu">
+    <input type="number" id="last" placeholder="Nhập số cuối">
+    <button type="submit">Tính</button>
+  </form>
+  <p id="result"></p>
+
+  <script>
+    function handleSubmit(event) {
+      event.preventDefault();
+      const first = parseInt(document.getElementById("first").value);
+      const last = parseInt(document.getElementById("last").value);
+      const result = document.getElementById("result");
+
+      if (isNaN(first) || isNaN(last)) {
+        result.innerText = "Vui lòng nhập đủ hai số!";
+        return;
+      }
+      if (first > last) {
+        result.innerText = "Số đầu phải nhỏ hơn hoặc bằng số cuối!";
+        return;
+      }
+
+      let product = 1n;
+      let count = 0;
+      for (let i = first; i <= last; i++) {
+        if (i % 7 === 0) {
+          product *= BigInt(i);
+          count++;
+        }
+      }
+
+      if (count === 0) {
+        result.innerText = "Không có số nào chia hết cho 7 trong khoảng này.";
+      } else {
+        result.innerText = "Tích các số chia hết cho 7 từ " + first + " đến " + last + " là: " + product.toString();
+      }
+      console.log(product.toString());
+    }
+  </script>
+</body>
+</html>
